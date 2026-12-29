@@ -1,0 +1,42 @@
+name: Import public app files
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-app.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  import-app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify the public app files
+        run: |
+          set -euo pipefail
+          base="https://paycheck-reset-system-h8o9o6.freebuff.site"
+          mkdir -p public
+          curl -fsSL "$base/app.js" -o public/app.js
+          curl -fsSL "$base/styles.css" -o public/styles.css
+          curl -fsSL "$base/index.html" -o public/index.html
+          curl -fsSL "$base/sw.js" -o public/sw.js
+          curl -fsSL "$base/favicon.svg" -o public/favicon.svg
+          echo "028c2861f9cf7a8221655d88113bfc337771e1c4bf910c7a32718cfec3001b66  public/app.js" | sha256sum -c -
+          echo "8f681e5f437d5696643a39dc9f19359f7587e556271282ef9ecce9004d136ec6  public/styles.css" | sha256sum -c -
+          echo "f48640bdce1cd16531131305301d023c3869b4191a1e0a50efd3f6b6e893d25e  public/index.html" | sha256sum -c -
+          echo "d3ded385d968d44c0bc16234f5985dbb85003b4ac5e55fa6aad6a0b7a4935fba  public/sw.js" | sha256sum -c -
+          echo "e9eaaa891d76fa8670d4f3f72faa12176de70d0f5c24d587f0c244557abab029  public/favicon.svg" | sha256sum -c -
+      - name: Commit the app files
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/import-app.yml
+          git add public
+          git commit -m "Add the full app source files"
+          git push origin HEAD:main
