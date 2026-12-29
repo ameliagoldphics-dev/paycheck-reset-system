@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#174a3e">
+  <meta name="description" content="Paycheck Reset System shows how much you can safely spend today and still reach payday. No accounts, no bank linking, no tax math.">
+  <title>Paycheck Reset System</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" id="brand-link" href="#home" aria-label="Paycheck Reset System, home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" focusable="false">
+            <path d="M24.6 12A10.3 10.3 0 1 0 26 17.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M24.9 5.6v6.5h-6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="16" cy="17.2" r="2.4" fill="#f2c56b"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Paycheck Reset System</span>
+          <span class="brand-sub">Know your number. Spend with calm.</span>
+        </span>
+      </a>
+    </header>
+
+    <main id="main" class="main" tabindex="-1"></main>
+  </div>
+
+  <nav id="tabbar" class="tabbar" aria-label="Main navigation" hidden></nav>
+
+  <dialog id="confirm-dialog" class="modal" aria-labelledby="confirm-title" aria-describedby="confirm-body">
+    <div class="modal-inner">
+      <h2 id="confirm-title"></h2>
+      <div id="confirm-body" class="modal-body"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="confirm-cancel"></button>
+        <button type="button" class="btn btn-primary" id="confirm-ok"></button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="copy-dialog" class="modal" aria-labelledby="copy-title">
+    <div class="modal-inner">
+      <h2 id="copy-title">Copy your plan</h2>
+      <p class="modal-body">We could not copy it for you. Press and hold the text below, then choose <strong>Copy</strong>.</p>
+      <textarea id="copy-text" class="copy-text" rows="10" readonly aria-label="Your plan as plain text"></textarea>
+      <div class="modal-actions single">
+        <button type="button" class="btn btn-primary" id="copy-close">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
